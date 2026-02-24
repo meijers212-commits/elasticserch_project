@@ -1,0 +1,20 @@
+# 1. בחירת תמונת הבסיס
+FROM python:3.10-slim
+
+# 2. הגדרת תיקיית העבודה
+WORKDIR /app
+
+# 3. העתקת קובץ הדרישות (requirements.txt)
+COPY requirements.txt .
+
+# 4. התקנת הספריות (כולל spacy)
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 5. הורדת המודל של spacy - השורה הקריטית!
+RUN python -m spacy download en_core_web_sm
+
+# 6. העתקת שאר הקוד
+COPY . .
+
+# 7. פקודת ההרצה
+CMD ["python", "main.py"]
